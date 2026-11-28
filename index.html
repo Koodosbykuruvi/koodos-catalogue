@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koodos by Kuruvi · Product Catalogue Vol.01 2026–2027</title>
+<meta name="description" content="Handcrafted candles, coasters, trays, vases and painting kits by Koodos by Kuruvi. Browse the Vol.01 2026–2027 product catalogue.">
+<meta name="theme-color" content="#7E1727">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<!-- Link preview (WhatsApp, Instagram, iMessage). Replace YOUR-USERNAME with your GitHub username. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Koodos by Kuruvi · Product Catalogue">
+<meta property="og:description" content="Handcrafted for your kood. Browse the Vol.01 2026–2027 catalogue.">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/koodos-catalogue/share-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" as="image" href="pages/01.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --maroon:#7E1727;
+    --maroon-deep:#651220;
+    --cream:#EEECE0;
+    --paper:#E8E6DF;
+    --ink:#2a2324;
+    --muted:#7a7270;
+    --bar:56px;
+    --mono:"DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 12px)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);-webkit-font-smoothing:antialiased}
+  button,a{font-family:inherit}
+
+  /* Top bar */
+  .bar{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:center;gap:12px;
+       padding:0 max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));
+       background:var(--maroon);color:var(--cream)}
+  .logo{display:flex;align-items:center;height:100%;text-decoration:none}
+  .logo img{height:30px;width:auto;display:block}
+  .spacer{flex:1}
+  .count{font-size:13px;letter-spacing:.08em;opacity:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .btn{appearance:none;border:1px solid rgba(238,236,224,.55);background:transparent;color:var(--cream);
+       font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border-radius:999px;
+       cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+       transition:background .15s,color .15s}
+  .btn:hover{background:var(--cream);color:var(--maroon)}
+  .btn.solid{background:var(--cream);color:var(--maroon);border-color:var(--cream)}
+  .btn.solid:hover{background:#fff}
+  .btn svg{width:14px;height:14px;flex:none}
+  @media (max-width:560px){
+    .logo img{height:24px}
+    .btn .lbl-long{display:none}
+    .btn{padding:8px 11px}
+    .count{font-size:12px}
+  }
+
+  /* Pages */
+  main{max-width:880px;margin:0 auto;padding:20px 16px 8px}
+  .page{position:relative;margin:0 0 18px;background:#DDD9D0;border-radius:2px;
+        box-shadow:0 1px 2px rgba(40,20,20,.08),0 8px 28px rgba(40,20,20,.10);overflow:hidden;cursor:zoom-in}
+  .page img{display:block;width:100%;height:auto;aspect-ratio:2000/2829}
+  .page .num{position:absolute;right:10px;bottom:10px;font-size:11px;letter-spacing:.08em;color:#fff;
+             background:rgba(30,20,20,.45);padding:3px 7px;border-radius:999px;opacity:0;transition:opacity .2s}
+  .page:hover .num{opacity:1}
+  @media (max-width:560px){ main{padding:10px 8px 4px} .page{margin-bottom:10px} }
+
+  footer{text-align:center;padding:28px 16px calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px;letter-spacing:.08em}
+  footer .btn{color:var(--maroon);border-color:var(--maroon);margin:0 0 18px}
+  footer .btn:hover{background:var(--maroon);color:var(--cream)}
+
+  /* Contents drawer */
+  .scrim{position:fixed;inset:0;background:rgba(30,15,18,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:var(--cream);z-index:31;
+          transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;
+          padding-bottom:env(safe-area-inset-bottom)}
+  .open .scrim{opacity:1;pointer-events:auto}
+  .open .drawer{transform:none}
+  .drawer header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #d6d2c6}
+  .drawer h2{margin:0;font-size:14px;font-weight:500;letter-spacing:.14em}
+  .x{appearance:none;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--ink);padding:4px 8px}
+  .toc{overflow:auto;padding:8px 0 24px}
+  .toc h3{margin:18px 20px 6px;font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--maroon)}
+  .toc a{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.04em}
+  .toc a:hover{background:#e3e0d3}
+  .toc a span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+
+  /* Zoom viewer */
+  .viewer{position:fixed;inset:0;z-index:40;background:#141011;display:none}
+  .viewer.show{display:block}
+  .vscroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;place-items:center;overscroll-behavior:contain}
+  .vscroll img{display:block;max-width:100vw;max-height:100vh;width:auto;height:auto;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+  .viewer.zoomed .vscroll{display:block}
+  .viewer.zoomed .vscroll img{max-width:none;max-height:none;width:min(2000px,220vw);cursor:zoom-out}
+  .vbar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;
+        padding:12px max(14px,env(safe-area-inset-left));color:var(--cream);font-size:13px;letter-spacing:.08em;
+        background:linear-gradient(rgba(20,16,17,.7),rgba(20,16,17,0));pointer-events:none}
+  .vbar > *{pointer-events:auto}
+  .vbar .x{color:var(--cream)}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);appearance:none;border:0;width:46px;height:46px;border-radius:50%;
+       background:rgba(238,236,224,.14);color:var(--cream);font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
+  .nav:hover{background:rgba(238,236,224,.28)}
+  .prev{left:14px}.next{right:14px}
+  .hint{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);
+        color:var(--cream);font-size:12px;letter-spacing:.08em;background:rgba(20,16,17,.6);padding:8px 14px;border-radius:999px;
+        transition:opacity .4s;white-space:nowrap}
+  @media (hover:none){ .nav{display:none} }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="logo" href="#p1" aria-label="Koodos by Kuruvi — back to cover"><img src="logo.png" alt="Koodos by Kuruvi" width="486" height="154"></a>
+  <div class="spacer"></div>
+  <span class="count" id="count" aria-live="polite">01 / 50</span>
+  <button class="btn" id="tocBtn" aria-label="Contents">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    <span class="lbl-long">Contents</span>
+  </button>
+  <a class="btn solid" href="Koodos_catalogue.pdf" download aria-label="Download PDF">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10"/></svg>
+    <span class="lbl-long">Download PDF</span>
+  </a>
+</div>
+
+<main id="pages"></main>
+
+<footer>
+  <a class="btn" href="Koodos_catalogue.pdf" download>Download full-quality PDF (20 MB)</a>
+  <div>HANDCRAFTED FOR YOUR KOOD · KOODOS BY KURUVI</div>
+</footer>
+
+<div id="tocWrap">
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" aria-label="Contents">
+    <header><h2>CONTENTS</h2><button class="x" id="tocClose" aria-label="Close">×</button></header>
+    <nav class="toc" id="toc"></nav>
+  </aside>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Page viewer">
+  <div class="vscroll" id="vscroll"><img id="vimg" alt=""></div>
+  <div class="vbar"><span id="vcount">01 / 50</span><button class="x" id="vclose" aria-label="Close">×</button></div>
+  <button class="nav prev" id="vprev" aria-label="Previous page">‹</button>
+  <button class="nav next" id="vnext" aria-label="Next page">›</button>
+  <div class="hint" id="hint">Tap to zoom · pinch to zoom more</div>
+</div>
+
+<script>
+(function(){
+  var TOTAL = 50;
+  var titles = {1:"Cover",2:"Handcrafted",3:"A little note from the founder",4:"Contents",5:"Contents",6:"Gifting",
+    8:"The Merry Box",12:"Dancing Angels",14:"Merry Bowl Candle",16:"Mosaic Coaster Set",18:"Flower Coaster Set",
+    20:"Jigsaw Coaster Set",22:"Flower Candle",24:"Lemon Candle",26:"Terra Jar",28:"Pumpkin Candle Jar",30:"Leaf Tray",
+    32:"Maple Leaf Tray",34:"Timber Tray",36:"Zen Wave Incense Holder",37:"Pillow Candle Holder",38:"Fluted Vase",
+    40:"Distorted Vase",42:"Fluted Organiser",44:"Paint Kit",46:"Space Kit",48:"Christmas Kit",49:"Vehicle Kit",50:"Thank you"};
+  var sections = [
+    ["START", [["Cover",1],["A little note from the founder",3],["Contents",4]]],
+    ["01 CHRISTMAS COLLECTION", [["The Merry Box",8],["Dancing Angels",12],["Merry Bowl Candle",14]]],
+    ["02 TEA COASTER SET", [["Mosaic Coaster Set",16],["Flower Coaster Set",18],["Jigsaw Coaster Set",20]]],
+    ["03 CANDLE", [["Flower Candle",22],["Lemon Candle",24],["Terra Jar Candle",26],["Pumpkin Candle Jar",28]]],
+    ["04 TRAYS", [["Leaf Tray",30],["Maple Leaf Tray",32],["Timber Tray",34]]],
+    ["05 HOLDERS", [["Zen Wave Incense Holder",36],["Pillow Candle Holder",37]]],
+    ["06 VASES", [["Fluted Vase",38],["Distorted Vase",40]]],
+    ["07 ORGANISER", [["Fluted Organiser",42]]],
+    ["08 PAINTING KITS", [["Paint Kit",44],["Space Kit",46],["Christmas Kit",48],["Vehicle Kit",49]]]
+  ];
+  function pad(n){return (n<10?"0":"")+n}
+  function src(n){return "pages/"+pad(n)+".webp"}
+
+  // Build pages
+  var main = document.getElementById("pages"), frag = document.createDocumentFragment();
+  for (var i=1;i<=TOTAL;i++){
+    var fig = document.createElement("figure");
+    fig.className="page"; fig.id="p"+i; fig.dataset.n=i;
+    var img = document.createElement("img");
+    img.src = src(i); img.width=2000; img.height=2829; img.decoding="async";
+    img.alt = "Koodos catalogue page "+i+(titles[i]?" — "+titles[i]:"");
+    if (i<=2){ img.loading="eager"; if(i===1) img.fetchPriority="high"; } else { img.loading="lazy"; }
+    var num = document.createElement("span"); num.className="num"; num.textContent=pad(i)+" / "+TOTAL;
+    fig.appendChild(img); fig.appendChild(num); frag.appendChild(fig);
+  }
+  main.appendChild(frag);
+
+  // Contents
+  var toc = document.getElementById("toc"), html="";
+  sections.forEach(function(s){
+    html += "<h3>"+s[0]+"</h3>";
+    s[1].forEach(function(it){ html += '<a href="#p'+it[1]+'" data-go="'+it[1]+'"><span>'+it[0]+'</span><span>'+pad(it[1])+'</span></a>'; });
+  });
+  toc.innerHTML = html;
+  var wrap = document.getElementById("tocWrap");
+  function openToc(){ wrap.classList.add("open") } function closeToc(){ wrap.classList.remove("open") }
+  document.getElementById("tocBtn").onclick=openToc;
+  document.getElementById("tocClose").onclick=closeToc;
+  document.getElementById("scrim").onclick=closeToc;
+  toc.addEventListener("click", function(e){ var a=e.target.closest("a"); if(!a) return; e.preventDefault(); closeToc(); goTo(+a.dataset.go); });
+
+  function goTo(n){ n=Math.max(1,Math.min(TOTAL,n)); var el=document.getElementById("p"+n); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); history.replaceState(null,"","#p"+n); }
+
+  // Page counter
+  var current = 1, count = document.getElementById("count");
+  var vis = {};
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ vis[en.target.dataset.n] = en.intersectionRatio; });
+    var best=current, bestR=-1;
+    for (var k in vis){ if(vis[k]>bestR){bestR=vis[k];best=+k;} }
+    if (bestR>0 && best!==current){ current=best; count.textContent=pad(current)+" / "+TOTAL; }
+  }, {threshold:[0,.25,.5,.75,1], rootMargin:"-56px 0px 0px 0px"});
+  document.querySelectorAll(".page").forEach(function(p){ io.observe(p); });
+
+  // Zoom viewer
+  var viewer=document.getElementById("viewer"), vimg=document.getElementById("vimg"),
+      vscroll=document.getElementById("vscroll"), vcount=document.getElementById("vcount"),
+      hint=document.getElementById("hint"), vn=1, hinted=false;
+  function show(n){
+    vn=Math.max(1,Math.min(TOTAL,n)); viewer.classList.remove("zoomed");
+    vimg.src=src(vn); vimg.alt="Page "+vn; vcount.textContent=pad(vn)+" / "+TOTAL;
+    vscroll.scrollTop=0; vscroll.scrollLeft=0;
+    if (vn<TOTAL){ (new Image()).src=src(vn+1); }
+  }
+  function openViewer(n){
+    show(n); viewer.classList.add("show"); document.body.style.overflow="hidden";
+    hint.style.opacity = hinted ? 0 : 1; if(!hinted){ hinted=true; setTimeout(function(){hint.style.opacity=0},2600); }
+  }
+  function closeViewer(){ viewer.classList.remove("show"); document.body.style.overflow=""; goTo(vn); }
+  main.addEventListener("click", function(e){ var f=e.target.closest(".page"); if(f) openViewer(+f.dataset.n); });
+  vimg.addEventListener("click", function(e){
+    var r=vimg.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+    var z=!viewer.classList.contains("zoomed"); viewer.classList.toggle("zoomed", z);
+    if (z){ requestAnimationFrame(function(){
+      vscroll.scrollLeft = fx*vimg.offsetWidth - vscroll.clientWidth/2;
+      vscroll.scrollTop  = fy*vimg.offsetHeight - vscroll.clientHeight/2;
+    }); }
+  });
+  document.getElementById("vclose").onclick=closeViewer;
+  document.getElementById("vprev").onclick=function(){show(vn-1)};
+  document.getElementById("vnext").onclick=function(){show(vn+1)};
+
+  // Swipe between pages in the viewer (only when not zoomed)
+  var sx=null, sy=null;
+  vscroll.addEventListener("touchstart", function(e){ if(e.touches.length===1 && !viewer.classList.contains("zoomed")){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; } else sx=null; }, {passive:true});
+  vscroll.addEventListener("touchend", function(e){
+    if (sx===null) return; var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
+    if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){ show(vn + (dx<0?1:-1)); }
+    else if (dy>110 && Math.abs(dy)>Math.abs(dx)*1.5){ closeViewer(); }
+  }, {passive:true});
+
+  // Keyboard
+  document.addEventListener("keydown", function(e){
+    if (viewer.classList.contains("show")){
+      if (e.key==="Escape") closeViewer();
+      else if (e.key==="ArrowRight") show(vn+1);
+      else if (e.key==="ArrowLeft") show(vn-1);
+      return;
+    }
+    if (wrap.classList.contains("open")){ if(e.key==="Escape") closeToc(); return; }
+    if (e.key==="ArrowRight"||e.key==="j"){ e.preventDefault(); goTo(current+1); }
+    else if (e.key==="ArrowLeft"||e.key==="k"){ e.preventDefault(); goTo(current-1); }
+  });
+})();
+</script>
+</body>
+</html>
